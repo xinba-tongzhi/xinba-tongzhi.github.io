@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tony Sun Portfolio</title>
+<meta name="claude:search" content="Personal profile page of an audio and music engineering student, laid out like an academic faculty profile: header band, profile block, short biography, research interests and selected projects. Projects include a JUCE compressor plugin with an interactive transfer curve, an STM32 FFT guitar tuner and a Max/MSP MIDI sampler, each with source code PDFs. Also an academic homepage, CV site or portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE academic profile page: calm, factual, read by an admissions committee
+   IDEA a faculty profile: header band, title band, profile block, biography, interests, then work
+   PICTURE each project's own figure, the compressor curve live from the plugin formula
+   COLOUR white, cobalt #1240e0 header band, pale grey title band, black ink; night #0a0d18
+   TYPE Space Grotesk 600 for headings, Inter for text
+   LAYOUT profile photo left and details right; long-form sections in one column with sidebar of interests */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf6);--mute:light-dark(#4a5060,#a6adc2);--zone:light-dark(#f1f3f8,#131a33);--line:light-dark(#d5dbec,#26304f);--cob:light-dark(#1240e0,#7d9bff);--strip:#1240e0}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;margin-bottom:14px}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--cob)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:var(--strip);color:#fff}
+.top .wrap{padding-block:18px 0}
+.top .site{font-family:"Space Grotesk",sans-serif;font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-.02em}
+.top .tag{font-size:15px;opacity:.85;margin-top:2px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px}
+.top nav a{color:#fff;text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;border-bottom:3px solid transparent}
+.top nav a:hover,.top nav a:focus-visible{border-bottom-color:#fff;outline:none}
+.title{background:var(--zone);border-bottom:1px solid var(--line)}
+.title h1{font-size:clamp(34px,4.4vw,48px);font-weight:600;padding-block:clamp(26px,3.6vw,44px)}
+.crumb{font-size:14px;padding-block:16px 0}
+.profile{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,48px);padding-block:22px 36px;align-items:start}
+.photo{aspect-ratio:4/5;background:var(--zone);border:1px solid var(--line);display:grid;place-items:center}
+.photo svg{width:70%;height:auto}
+.profile h2{font-size:clamp(30px,3.6vw,40px);margin-bottom:12px}
+.role{font-size:19px;margin-bottom:10px}
+.deg{color:var(--mute);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;border:1px solid var(--line);padding:4px 10px;background:var(--zone)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);padding-bottom:40px}
+.body section{padding-top:28px;border-top:1px solid var(--line);margin-top:28px}
+.body section:first-child{margin-top:0}
+aside .box{background:var(--zone);border:1px solid var(--line);padding:20px;margin-top:28px}
+aside h2{font-size:22px}
+aside ul{margin:0;padding-left:18px}
+aside li{margin-bottom:6px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.big .num{font-size:30px;color:var(--cob)}
+.big span{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.proj{padding-block:22px;border-top:1px dashed var(--line)}
+.proj:first-of-type{border-top:0;padding-top:4px}
+.meta{font-size:14px;color:var(--mute);margin:4px 0 12px}
+.proj ul{margin:0 0 14px;padding-left:20px}
+.proj li{margin-bottom:6px}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.files a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--cob);text-decoration:none;font-weight:500;font-size:15px}
+.files a:hover,.files a:focus-visible{background:var(--strip);color:#fff;outline:none}
+.panel{background:var(--zone);border:1px solid var(--line);padding:16px;margin:6px 0 16px}
+.panel header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline;margin-bottom:6px}
+.panel header b{font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:600}
+.panel header span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:300px}
+.fig.small{min-height:230px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--zone);stroke-width:4px}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.ctl label{display:block;font-size:14px;color:var(--mute)}
+.ctl output{font-family:"Space Grotesk",sans-serif;color:var(--ink);font-size:16px;white-space:nowrap;float:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--strip);margin:0}
+input[type=range]:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--cob)}
+.presets button:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+.presets button[aria-pressed=true]{background:var(--strip);color:#fff;border-color:var(--strip)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.more{list-style:none;margin:0;padding:0}
+.more li{padding:12px 0;border-top:1px solid var(--line)}
+.more li:first-child{border-top:0;padding-top:0}
+.more b{display:block}
+.more span{font-size:14px;color:var(--mute)}
+footer{background:var(--zone);border-top:1px solid var(--line);padding-block:22px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}aside{order:-1}aside .box{margin-top:0}}
+@media(max-width:600px){.profile{grid-template-columns:minmax(0,1fr)}.photo{max-width:200px}.ctl{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="site">Tony Sun</div>
+  <div class="tag">Audio and Music Engineering</div>
+  <nav aria-label="Sections"><a href="#bio">Biography</a><a href="#projects">Projects</a><a href="#more">More work</a><a href="#music">Live music</a></nav>
+</div></header>
+
+<div class="title"><div class="wrap"><h1>Portfolio</h1></div></div>
+
+<main class="wrap">
+  <div class="crumb"><a href="#bio">Home</a></div>
+
+  <div class="profile">
+    <div>
+      <h2>Tony Sun</h2>
+      <div class="role">Undergraduate, Audio and Music Engineering</div>
+      <div class="deg">B.S., University of Rochester, expected 2027 · Minor in Electrical and Computer Engineering</div>
+      <div class="deg">Email: <a href="mailto:tonysun0825@163.com">tonysun0825@163.com</a></div>
+      <div class="chips"><span>C/C++</span><span>JUCE</span><span>Max/MSP</span><span>MATLAB</span><span>FAUST</span><span>STM32</span><span>LTspice</span><span>KiCad</span><span>Pro Tools</span><span>Logic Pro</span></div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div>
+      <section id="bio">
+        <h2>Short biography</h2>
+        <p>Tony Sun is an undergraduate in Audio and Music Engineering at the University of Rochester, with a minor in Electrical and Computer Engineering. His coursework spans signals and systems, digital audio signal processing, audio software design, audio electronics and musical acoustics.</p>
+        <p>His projects follow audio from the input jack to the user: a JUCE compressor plugin with a soft-knee gain computer and a lock-free gain-reduction meter, an STM32 guitar tuner that finds pitch with a windowed FFT and parabolic interpolation, and a Max/MSP sampler that can be played from a MIDI keyboard or by head movement over OSC. He has also built an analog distortion pedal, an FM synthesizer, and room acoustic models of campus spaces.</p>
+        <p>Outside the lab he is a lead vocalist and the co-founder of a student band club that stages a concert every semester, and he records and mixes musicians in styles from rock to classical and jazz. He is interested in real-time audio tools that stay reliable and simple enough for musicians to use on stage and in the studio.</p>
+      </section>
+
+      <section id="projects">
+        <h2>Selected projects</h2>
+
+        <article class="proj">
+          <h3>Compressor audio plugin</h3>
+          <p class="meta">C++ with JUCE · AME 264: Audio Software Design II · November 2026</p>
+          <p>A stereo-linked dynamic range compressor with threshold, ratio, attack, release, knee, wet/dry and makeup gain, plus bypass and mute that the DAW can automate.</p>
+          <div class="panel">
+            <header><b>Static curve</b><span>soft-knee gain computer from the plugin source</span></header>
+            <div class="fig" id="cfig"><svg id="curve" role="img" aria-label="Compressor input level versus output level"></svg></div>
+            <div class="presets" role="group" aria-label="Factory presets"></div>
+            <div class="ctl">
+              <label for="th">Threshold <output id="tho"></output><input id="th" type="range" min="-60" max="0" step="0.5"></label>
+              <label for="ra">Ratio <output id="rao"></output><input id="ra" type="range" min="1" max="20" step="1"></label>
+              <label for="kn">Knee width <output id="kno"></output><input id="kn" type="range" min="0" max="1" step="0.01"></label>
+            </div>
+            <p class="note">The three buttons are the plugin's factory presets. Drag a control to redraw the curve.</p>
+          </div>
+          <ul>
+            <li>Per-sample peak detection on the loudest channel, so both channels receive the same gain.</li>
+            <li>Quadratic soft knee around the threshold, up to 24 dB wide.</li>
+            <li>One-pole attack and release smoothing of the gain envelope in the dB domain.</li>
+            <li>Custom GUI with presets and a gain-reduction meter refreshed at 30 Hz from a lock-free atomic shared with the audio thread.</li>
+            <li>All settings saved with the DAW session through AudioProcessorValueTreeState.</li>
+          </ul>
+          <div class="files"><a href="files/Sun_Tony_02_CompressorPlugin_Code.pdf" target="_blank" rel="noopener">Source code (PDF)</a></div>
+        </article>
+
+        <article class="proj">
+          <h3>STM32 guitar tuner</h3>
+          <p class="meta">Embedded C on an STM32F103ZET6 · individual project · June to August 2026</p>
+          <p>A stand-alone tuner that takes the guitar signal straight from the instrument, so it works on a loud stage where a microphone would hear the room.</p>
+          <div class="panel">
+            <header><b>Finding the fundamental</b><span>bin width 1.95 Hz</span></header>
+            <div class="fig small"><svg id="spec" role="img" aria-label="Spectrum of a low E string with the search band and detected peak"></svg></div>
+            <p class="note">Illustrative spectrum of a low E string (82.41 Hz) as the tuner sees it.</p>
+          </div>
+          <ul>
+            <li>Analog input stage with adjustable gain, biasing and low-pass filtering, designed and simulated in LTspice and KiCad.</li>
+            <li>Timer-driven ADC sampling at 4 kHz into a 2048-point buffer, DC removal and a Hann window.</li>
+            <li>CMSIS real FFT, peak search from 70 to 1000 Hz, and parabolic interpolation between bins.</li>
+            <li>OLED display of frequency, note name and tuning error in cents; a second firmware draws the waveform and spectrum.</li>
+          </ul>
+          <div class="files"><a href="files/Sun_Tony_01_GuitarTuner_Code.pdf" target="_blank" rel="noopener">Source code (PDF)</a></div>
+        </article>
+
+        <article class="proj">
+          <h3>MIDI-controlled sampler</h3>
+          <p class="meta">Max/MSP · AME 262: Audio Software Design · March to April 2026</p>
+          <p>A sampler that plays any audio file at any pitch, driven by a MIDI keyboard or by turning your head in front of a face tracker sending OSC.</p>
+          <div class="panel">
+            <header><b>Note to playback speed</b><span>speed = 2<sup>(note − 60) / 12</sup></span></header>
+            <div class="fig small"><svg id="keys" role="img" aria-label="Keyboard from C2 to C4 with playback speed for each C and G"></svg></div>
+            <p class="note">C3 (MIDI 60) plays the sample at its original speed.</p>
+          </div>
+          <ul>
+            <li>Both inputs feed one shared sfplay~ engine, so changes to the engine reach every control path.</li>
+            <li>MIDI notes retrigger the sample; the continuous head-yaw stream changes speed without retriggering, avoiding clicks.</li>
+            <li>Soft tanh saturation keeps head-driven pitch inside a set range.</li>
+            <li>A UDP loopback sender tests the OSC path without any external app.</li>
+          </ul>
+          <div class="files"><a href="files/Sun_Tony_MIDISampler_Paper.pdf" target="_blank" rel="noopener">Final paper (PDF)</a><a href="files/Sun_Tony_03_MIDISampler_Patch.pdf" target="_blank" rel="noopener">Patch diagram and README (PDF)</a></div>
+        </article>
+      </section>
+
+      <section id="more">
+        <h2>More work</h2>
+        <ul class="more" id="more-list"></ul>
+      </section>
+    </div>
+
+    <aside>
+      <div class="box">
+        <h2>Research interests</h2>
+        <ul>
+          <li>Real-time audio systems</li>
+          <li>Audio plugin and DSP design</li>
+          <li>Embedded audio processing</li>
+          <li>Interactive music software</li>
+          <li>Latency, control and stability in performance tools</li>
+          <li>Live sound and recording practice</li>
+        </ul>
+      </div>
+      <div class="box" id="music">
+        <h2>Live music</h2>
+        <p>Co-founder of the SRS Band Club and lead vocalist of the band Snow Storm.</p>
+        <div class="big">
+          <div><span class="num">6</span><span>concerts organized</span></div>
+          <div><span class="num">~150</span><span>average attendance</span></div>
+          <div><span class="num">10+</span><span>campus shows as vocalist</span></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2>Education</h2>
+        <p style="margin:0">B.S. in Audio and Music Engineering, University of Rochester, expected May 2027. Dean's List, Spring 2025 and Spring 2026.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer><div class="wrap">Tony Sun · Updated December 2026</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MAXK=24;
+const outDb=(x,t,r,k)=>{const o=x-t;if(2*o<-k)return x;if(k>0&&2*Math.abs(o)<=k){const z=o+k/2;return x+(1/r-1)*z*z/(2*k)}return t+o/r};
+const presets=[{n:"Gentle Orbit",t:-12,r:2,k:.6},{n:"Vocal Gravity",t:-20,r:4,k:.4},{n:"Black Hole Crush",t:-40,r:20,k:0}];
+const st={t:-20,r:4,k:.4};
+const pg=document.querySelector('.presets');
+pg.innerHTML=presets.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${p.n}</button>`).join('');
+
+const curve=$('curve');
+const drawCurve=()=>{
+  const W=curve.clientWidth,H=curve.clientHeight;if(!W||!H)return;
+  const L=46,R=14,T=14,B=40,w=W-L-R,h=H-T-B;
+  const X=d=>L+(d+60)/60*w,Y=d=>T+(-d)/60*h;
+  const k=st.k*MAXK;
+  let g='';
+  for(let d=-60;d<=0;d+=(W<520?20:10)){g+=`<line x1="${X(d)}" y1="${T}" x2="${X(d)}" y2="${T+h}" stroke="var(--line)"/><text x="${X(d)}" y="${T+h+18}" text-anchor="middle">${d}</text>`;g+=`<line x1="${L}" y1="${Y(d)}" x2="${L+w}" y2="${Y(d)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(d)+4}" text-anchor="end">${d}</text>`}
+  let p='';for(let i=0;i<=240;i++){const x=-60+i/4;p+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(Math.max(-60,outDb(x,st.t,st.r,k))).toFixed(1)}
+  const k0=Math.max(-60,st.t-k/2),k1=Math.min(0,st.t+k/2);
+  const red=outDb(0,st.t,st.r,k);
+  curve.innerHTML=`${g}
+  ${k>0?`<rect x="${X(k0)}" y="${T}" width="${Math.max(0,X(k1)-X(k0))}" height="${h}" fill="var(--cob)" opacity=".1"/>`:''}
+  <line x1="${X(-60)}" y1="${Y(-60)}" x2="${X(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-dasharray="4 4"/>
+  <line x1="${X(st.t)}" y1="${T}" x2="${X(st.t)}" y2="${T+h}" stroke="var(--cob)" stroke-dasharray="2 3"/>
+  <path d="${p}" fill="none" stroke="var(--cob)" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="${X(0)}" cy="${Y(red)}" r="5" fill="var(--cob)"/>
+  <text x="${X(0)-10}" y="${Y(red)+(Y(red)>T+40?-12:20)}" text-anchor="end" style="fill:var(--ink)">0 dB in → ${red.toFixed(1)} dB out</text>
+  <text x="${L+w/2}" y="${H-4}" text-anchor="middle">input level (dB)</text>
+  <text x="12" y="${T+h/2}" text-anchor="middle" transform="rotate(-90 12 ${T+h/2})">output (dB)</text>`;
+};
+const sync=()=>{
+  $('th').value=st.t;$('ra').value=st.r;$('kn').value=st.k;
+  $('tho').textContent=st.t.toFixed(1)+' dB';$('rao').textContent=st.r+':1';$('kno').textContent=(st.k*MAXK).toFixed(1)+' dB';
+  pg.querySelectorAll('button').forEach(b=>{const p=presets[b.dataset.i];b.setAttribute('aria-pressed',String(p.t===st.t&&p.r===st.r&&p.k===st.k))});
+  drawCurve();
+};
+pg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=presets[b.dataset.i];st.t=p.t;st.r=p.r;st.k=p.k;sync()});
+['th','ra','kn'].forEach(id=>$(id).addEventListener('input',()=>{st.t=+$('th').value;st.r=+$('ra').value;st.k=+$('kn').value;sync()}));
+
+const spec=$('spec');
+const drawSpec=()=>{
+  const W=spec.clientWidth,H=spec.clientHeight;if(!W||!H)return;
+  const f0=82.41,bw=4000/2048,L=40,R=12,T=24,B=34,w=W-L-R,h=H-T-B,fmax=1000;
+  const X=f=>L+f/fmax*w;
+  const amp=f=>{let a=.004;for(let k=1;k<=11;k++){const d=(f-k*f0)/(bw*1.1);a+=[1,.62,.48,.3,.22,.14,.1,.07,.05,.04,.03][k-1]*Math.exp(-d*d)}return a};
+  let p='';const step=Math.max(1,Math.round(fmax/bw/(W/2)));
+  for(let b=0;b*bw<=fmax;b+=step){const f=b*bw,db=Math.max(-60,20*Math.log10(amp(f)));p+=(b?'L':'M')+X(f).toFixed(1)+' '+(T+(-db)/60*h).toFixed(1)}
+  let ticks='';for(let f=0;f<=fmax;f+=(W<520?500:250))ticks+=`<text x="${X(f)}" y="${T+h+18}" text-anchor="${f===fmax?'end':'middle'}">${f===fmax?f+' Hz':f}</text>`;
+  spec.innerHTML=`<rect x="${X(70)}" y="${T}" width="${X(fmax)-X(70)}" height="${h}" fill="var(--cob)" opacity=".08"/>
+  <line x1="${L}" y1="${T+h}" x2="${L+w}" y2="${T+h}" stroke="var(--line)"/>
+  <path d="${p}" fill="none" stroke="var(--cob)" stroke-width="2"/>
+  <line x1="${X(f0)}" y1="${T-8}" x2="${X(f0)}" y2="${T+h}" stroke="var(--ink)" stroke-dasharray="3 3"/>
+  <text x="${X(f0)+6}" y="${T+4}" style="fill:var(--ink)">E2 · 82.4 Hz · 0 cents</text>
+  <text x="${X(fmax)-4}" y="${T+14}" text-anchor="end">search band 70 to 1000 Hz</text>${ticks}`;
+};
+
+const keys=$('keys');
+const drawKeys=()=>{
+  const W=keys.clientWidth,H=keys.clientHeight;if(!W||!H)return;
+  const whites=[],blk=[1,3,6,8,10];
+  for(let n=48;n<=72;n++)if(!blk.includes(n%12))whites.push(n);
+  const L=8,R=8,top=H*.34,kh=H-top-12,kw=(W-L-R)/whites.length;
+  const name=n=>['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][n%12]+(Math.floor(n/12)-2);
+  let s='',lab='';
+  whites.forEach((n,i)=>{s+=`<rect x="${L+i*kw}" y="${top}" width="${kw-2}" height="${kh}" fill="${n===60?'var(--cob)':'var(--bg)'}" stroke="var(--line)"/>`;
+    const on=n%12===0||(n%12===7&&W>=520);
+    if(on){const sp=Math.pow(2,(n-60)/12),cx=L+i*kw+kw/2-1;lab+=`<line x1="${cx}" y1="${top-6}" x2="${cx}" y2="${top-30}" stroke="var(--cob)"/><text x="${cx}" y="${top-38}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${sp.toFixed(2)}×</text><text x="${cx}" y="${top+kh-10}" text-anchor="middle" style="fill:${n===60?'#fff':'var(--mute)'};stroke:none">${name(n)}</text>`}});
+  whites.forEach((n,i)=>{if(i<whites.length-1&&blk.includes((n+1)%12))s+=`<rect x="${L+(i+1)*kw-kw*.32-1}" y="${top}" width="${kw*.62}" height="${kh*.6}" fill="var(--ink)"/>`});
+  keys.innerHTML=s+lab;
+};
+
+const more=[
+ {t:"FM synthesizer in MATLAB",m:"AME 294: DSP Portfolio · Nov 2026",d:"48 kHz FM synthesis with bell, brass and clarinet presets from carrier-to-modulator ratios and time-varying modulation indices, analysed with spectra and spectrograms."},
+ {t:"Hybrid studio mix",m:"Individual project · Mar to Jun 2026",d:"Multitrack mix through Pro Tools, an API 1608 console and outboard processors, with patch-bay hardware inserts, parallel drum processing and vocal compression."},
+ {t:"Analog distortion pedal",m:"AME 295: Electronics Portfolio · Mar to Apr 2026",d:"9 V pedal with high-impedance input, virtual-ground biasing, op-amp gain and diode clipping; LTspice simulation compared with measurements on a KiCad PCB."},
+ {t:"Room acoustic simulation",m:"AME 292: Acoustics Portfolio · Mar to Apr 2026",d:"Ray-tracing models of campus rooms, compared with measured responses to judge how absorption, treatment and mesh detail affect fidelity."},
+ {t:"Distributed audio synchronization",m:"AME 272: Digital Signal Processing · Mar to Apr 2026",d:"Literature review of sampling-rate mismatch in distributed audio and four families of fixes, weighed for multichannel DSP such as echo cancellation."},
+ {t:"Film sound and dialogue replacement",m:"AME 193: Sound Design · Apr to May 2026",d:"Recorded replacement dialogue in sync with the picture and built a soundtrack from recorded and designed sounds placed to support the action."}
+];
+$('more-list').innerHTML=more.map(x=>`<li><b>${x.t}</b><span>${x.m}</span><p style="margin:4px 0 0">${x.d}</p></li>`).join('');
+
+const all=()=>{drawCurve();drawSpec();drawKeys()};
+const ro=new ResizeObserver(all);[curve,spec,keys].forEach(s=>ro.observe(s));
+sync();all();
+}
+</script>
+</body>
+</html>
